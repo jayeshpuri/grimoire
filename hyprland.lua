@@ -218,6 +218,17 @@ hl.bind(
 )
 
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+hl.env("SSH_ASKPASS", "/usr/bin/lxqt-openssh-askpass")
+hl.env("SSH_ASKPASS_REQUIRE", "prefer")
+hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/ssh-agent.socket")
+hl.window_rule({
+    name = "ssh-askpass",
+    match = { class = "^(lxqt-openssh-askpass)$" },
+    float = true,
+    center = true,
+    size = { 420, 160 },
+    pin = true,
+})
 
 hl.config({
 	input = {
